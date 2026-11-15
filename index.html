@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love Language❤️</title>
+    <style>
+       
+        body {
+            margin: 0;
+            padding: 20px 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 71, 126, 0.2);
+            width: 90%;
+            max-width: 400px;
+            margin: auto;
+            z-index: 10;
+            box-sizing: border-box; 
+        }
+
+      
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+       
+        .step.active {
+            display: block;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+       
+        input[type="password"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ffb8c6;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+            color: #d81b60;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff477e;
+            box-shadow: 0 0 8px rgba(255, 71, 126, 0.3);
+        }
+
+        .hint {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .error-msg {
+            color: #e63946;
+            font-size: 14px;
+            display: none;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+       
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            max-height: 400px;
+            object-fit: cover;
+            object-position: top;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+       
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+            flex: 1;
+        }
+
+        button:hover {
+            background-color: #d81b60;
+            transform: scale(1.05);
+        }
+
+        .btn-back {
+            background-color: #ffb8c6;
+            color: #d81b60;
+            box-shadow: none;
+        }
+
+        .btn-back:hover {
+            background-color: #ff9fb2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+       
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff477e;
+            animation: floatUp 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+       
+        <div id="step0" class="step active">
+            <h1>စကားဝှက် ရိုက်ထည့်ပါ 🔒</h1>
+            <p class="hint">Hint: Anniversary Date (Day / Month / Year)</p>
+            
+            
+            <input type="number" id="passInput" placeholder="ဥပမာ - 01012024" onkeypress="handleEnter(event)">
+            
+           
+            <div id="errorMsg" class="error-msg">သဲငယ်လေးရေစကားဝှက်မှားနေပါတယ်ခင်ဗျ! 🥺</div>
+            
+            <div class="btn-group">
+                <button onclick="checkPassword()">ဝင်မည် ➔</button>
+            </div>
+        </div>
+
+       
+        <div id="step1" class="step">
+            <h1>ကိုကို့သဲငယ်လေးခင်ဗျ ❤️</h1>
+            <p>ကိုကိုကအများကြီးအများကြီး ချစ်ပါတယ်နော်</p>
+            <div class="btn-group">
+                <button onclick="changeStep(1, 2)">ဆက်သွားရန် ➔</button>
+            </div>
+        </div>
+
+       
+        <div id="step2" class="step">
+           
+            <p>အဝေးမှာဆိုပေမယ့် အတူရှိနေသလိုမျိုးအချိန်တိုင်းဂရုစိုက်ပေးပြီးအချိန်ပေးလို့ကျေးဇူးတင်ပါတယ်ခင်ဗျ</p>
+            <div class="btn-group">
+                <button class="btn-back" onclick="changeStep(2, 1)">⬅️ နောက်ဆုတ်ရန်</button>
+                <button onclick="changeStep(2, 3)">ဆက်သွားရန် ➔</button>
+            </div>
+        </div>
+
+        
+        <div id="step3" class="step">
+            <img src="IVY.jpg" alt="IVY">
+            <h1>💖အရမ်းချစ်တယ်နော်💖</h1>
+            <p>စိတ်ဆိုးလည်းချော့ပါ့မယ် စိတ်ကောက်လည်းလည်းချော့ပါ့မယ် ကိုကို့အပေါ်တော့အချစ်တွေမလျော့ပါနဲ့နော်</p>
+            <div class="btn-group">
+                <button class="btn-back" onclick="changeStep(3, 2)">⬅️ နောက်ဆုတ်ရန်</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+     
+        function checkPassword() {
+            const pass = document.getElementById('passInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+          
+            if (pass === "03112026") {
+                errorMsg.style.display = "none";
+                changeStep(0, 1); // မှန်ရင် step 1 ကို သွားမယ်
+            } else {
+                errorMsg.style.display = "block"; // မှားရင် စာတန်းအနီ ပေါ်လာမယ်
+            }
+        }
+
+        
+        function handleEnter(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        }
+
+      
+        function changeStep(current, target) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + target).classList.add('active');
+        }
+
+      
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>

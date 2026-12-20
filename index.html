@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Love Language❤️</title>
     <style>
-       
         body {
             margin: 0;
             padding: 20px 0;
@@ -22,7 +21,6 @@
             position: relative;
         }
 
-        
         .container {
             background: rgba(255, 255, 255, 0.85);
             padding: 30px 20px;
@@ -32,16 +30,14 @@
             max-width: 400px;
             margin: auto;
             z-index: 10;
-            box-sizing: border-box; 
+            box-sizing: border-box;
         }
 
-      
         .step {
             display: none;
             animation: fadeIn 0.5s ease-in-out;
         }
 
-       
         .step.active {
             display: block;
         }
@@ -59,7 +55,17 @@
             margin-bottom: 20px;
         }
 
-       
+        .poem {
+            white-space: pre-line;
+            color: #6b2d46;
+            font-size: 16px;
+            line-height: 1.9;
+            background: rgba(255, 255, 255, 0.65);
+            padding: 18px 14px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
         input[type="password"], input[type="number"] {
             width: 100%;
             padding: 12px;
@@ -95,18 +101,16 @@
             font-weight: bold;
         }
 
-       
         img {
             width: 100%;
+            aspect-ratio: 4 / 5;
             border-radius: 15px;
             margin-bottom: 15px;
-            max-height: 400px;
             object-fit: cover;
             object-position: top;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
-       
         .btn-group {
             display: flex;
             justify-content: center;
@@ -147,7 +151,6 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-       
         .heart {
             position: absolute;
             font-size: 24px;
@@ -166,88 +169,104 @@
 
     <div class="container">
 
-       
         <div id="step0" class="step active">
             <h1>စကားဝှက် ရိုက်ထည့်ပါ 🔒</h1>
             <p class="hint">Hint: Anniversary Date (Day / Month / Year)</p>
-            
-            
             <input type="number" id="passInput" placeholder="ဥပမာ - 01012024" onkeypress="handleEnter(event)">
-            
-           
             <div id="errorMsg" class="error-msg">သဲငယ်လေးရေစကားဝှက်မှားနေပါတယ်ခင်ဗျ! 🥺</div>
-            
             <div class="btn-group">
                 <button onclick="checkPassword()">ဝင်မည် ➔</button>
             </div>
         </div>
 
-       
         <div id="step1" class="step">
-            <h1>ကိုကို့သဲငယ်လေးခင်ဗျ ❤️</h1>
-            <p>ကိုကိုကအများကြီးအများကြီး ချစ်ပါတယ်နော်</p>
+            <img src="photo1.png" alt="Memory 1">
+            <h1>❤️ ကိုကို့သဲငယ်လေးခင်ဗျ ❤️</h1>
+            <p>ကိုကိုကအများကြီးအများကြီးချစ်ပါတယ်နော်</p>
             <div class="btn-group">
                 <button onclick="changeStep(1, 2)">ဆက်သွားရန် ➔</button>
             </div>
         </div>
 
-       
         <div id="step2" class="step">
-           
-            <p>အဝေးမှာဆိုပေမယ့် အတူရှိနေသလိုမျိုးအချိန်တိုင်းဂရုစိုက်ပေးပြီးအချိန်ပေးလို့ကျေးဇူးတင်ပါတယ်ခင်ဗျ</p>
+            <img src="photo2.png" alt="Memory 2">
+            <p>မအားရင်တောင် စိတ်ပူပြီးတကူးတကစာလေးပို့ပေးရှာတာလေးကိုအများကြီးချစ်ရပါတယ်</p>
             <div class="btn-group">
                 <button class="btn-back" onclick="changeStep(2, 1)">⬅️ နောက်ဆုတ်ရန်</button>
                 <button onclick="changeStep(2, 3)">ဆက်သွားရန် ➔</button>
             </div>
         </div>
 
-        
         <div id="step3" class="step">
-            <img src="IVY.jpg" alt="IVY">
-            <h1>💖အရမ်းချစ်တယ်နော်💖</h1>
-            <p>စိတ်ဆိုးလည်းချော့ပါ့မယ် စိတ်ကောက်လည်းလည်းချော့ပါ့မယ် ကိုကို့အပေါ်တော့အချစ်တွေမလျော့ပါနဲ့နော်</p>
+            <img src="photo3.png" alt="Memory 3">
+            <div class="poem">
+                ကိုယ့်ရဲ့နိဗ္ဗာန်ဘုံလေးဆီကို အရောက်မလှမ်းနိုင်သေးရင်တောင်
+                နိဗ္ဗာန်ဘုံလေးကိုလွမ်းဆွတ်ခွင့်ရနေသေးတဲ့ဘဝကိုပဲ
+                အမြတ်တနိုးနဲ့ ကျေနပ်ပျော်ရွှင်နေရပါတယ်...
+            </div>
             <div class="btn-group">
                 <button class="btn-back" onclick="changeStep(3, 2)">⬅️ နောက်ဆုတ်ရန်</button>
+                <button onclick="changeStep(3, 4)">ဆက်သွားရန် ➔</button>
+            </div>
+        </div>
+
+        <div id="step4" class="step">
+            <img src="photo4.png" alt="Memory 4">
+            <h1>💖အရမ်းချစ်တယ်နော်💖</h1>
+            <p>သဲငယ်လေးရှိတဲ့အရပ်ဆီမျက်နှာမူပြီး
+               ဘဝတစ်ခုလုံးကို ပုံအပ်ထားလိုက်ပါပြီနော်</p>
+            <div class="btn-group">
+                <button class="btn-back" onclick="changeStep(4, 3)">⬅️ နောက်ဆုတ်ရန်</button>
+                <button onclick="changeStep(4, 5)">ဆက်သွားရန် ➔</button>
+            </div>
+        </div>
+
+        <div id="step5" class="step">
+            <h1>💌</h1>
+            <div class="poem">
+                ချစ်တယ်ဆိုတာကို
+                စကားလုံးတွေ အများကြီးနဲ့ တန်ဆာဆင်ပြစရာမလိုပါဘူး။
+                ပင်ပန်းနေတဲ့ အချိန်တိုင်းမှာ
+                "မင်းရှိတယ်" ဆိုတဲ့အသိတစ်ခုတည်းနဲ့
+                ဘဝတစ်ခုလုံးပြန်လည် အသက်ဝင်လာပါတယ်...
+            </div>
+            <div class="btn-group">
+                <button class="btn-back" onclick="changeStep(5, 4)">⬅️ နောက်ဆုတ်ရန်</button>
             </div>
         </div>
 
     </div>
 
     <script>
-     
         function checkPassword() {
             const pass = document.getElementById('passInput').value;
             const errorMsg = document.getElementById('errorMsg');
 
-          
-            if (pass === "03112026") {
+            if (pass === "17122026") {
                 errorMsg.style.display = "none";
-                changeStep(0, 1); // မှန်ရင် step 1 ကို သွားမယ်
+                changeStep(0, 1);
             } else {
-                errorMsg.style.display = "block"; // မှားရင် စာတန်းအနီ ပေါ်လာမယ်
+                errorMsg.style.display = "block";
             }
         }
 
-        
         function handleEnter(event) {
             if (event.key === "Enter") {
                 checkPassword();
             }
         }
 
-      
         function changeStep(current, target) {
             document.getElementById('step' + current).classList.remove('active');
             document.getElementById('step' + target).classList.add('active');
         }
 
-      
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
             heart.innerHTML = '❤️';
             heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
             document.body.appendChild(heart);
 
             setTimeout(() => {
